@@ -1,0 +1,269 @@
+/* ========================================
+   こころのガチャ - スタイルシート
+   テーマ: モダン / ミニマル / 余白多め / 立体感
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ベース：モダンで清潔感のあるニュートラル背景 */
+body {
+  font-family: "Noto Sans JP", -apple-system, "Hiragino Sans", sans-serif;
+  font-weight: 400;
+  background: #f4f3f0;
+  color: #2d2d2d;
+  line-height: 1.8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 縦長レイアウト：セクション間の余白を大きく */
+.app {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ヘッダー */
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #1a1a1a;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #888;
+  margin-top: 14px;
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+/* ガチャマシーン本体：真っ白な台座に立体的に配置 */
+.gacha-machine {
+  width: 240px;
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    0 16px 40px rgba(0, 0, 0, 0.06);
+}
+
+.gacha-machine::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 10%;
+  right: 10%;
+  height: 16px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.1), transparent 70%);
+  filter: blur(3px);
+  z-index: -1;
+}
+
+.gacha-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gacha-fallback {
+  display: none;
+  font-size: 140px;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* shake アニメーション */
+.shake {
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(8deg); }
+  50%  { transform: rotate(-8deg); }
+  75%  { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ガチャを回すボタン：モダンなフラット&シャープ */
+.gacha-button {
+  background: #1a1a1a;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 56px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  font-family: "Noto Sans JP", sans-serif;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.gacha-button:hover {
+  transform: translateY(-2px);
+  background: #2d2d2d;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.12),
+    0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.gacha-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* 結果カード：横余白広め・折り返し対策 */
+.result-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 24px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* カプセルアイコン：上下半分に分かれる構造 */
+.capsule-icon {
+  width: 44px;
+  height: 44px;
+  position: relative;
+  margin-bottom: 4px;
+}
+
+/* カプセルの上半分 */
+.capsule-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--capsule-top, #f5c2a8);
+  border-radius: 22px 22px 0 0;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* カプセルの下半分 */
+.capsule-icon::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--capsule-bottom, #e89c7d);
+  border-radius: 0 0 22px 22px;
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* カプセルが開くアニメーション */
+.capsule-icon.open::before {
+  transform: translateY(-10px) rotate(-8deg);
+}
+.capsule-icon.open::after {
+  transform: translateY(10px) rotate(8deg);
+}
+
+/* カテゴリ別カラーバリエーション */
+.capsule-icon.cat-relax {
+  --capsule-top: #fbd5c0;     /* ピーチピンク */
+  --capsule-bottom: #f0a87d;
+}
+.capsule-icon.cat-advice {
+  --capsule-top: #c7e4d4;     /* ミントグリーン */
+  --capsule-bottom: #8fc4a8;
+}
+.capsule-icon.cat-quote {
+  --capsule-top: #d4cce8;     /* ラベンダー */
+  --capsule-bottom: #a89cc7;
+}
+.capsule-icon.cat-balance {
+  --capsule-top: #f5e6b8;     /* クリームイエロー */
+  --capsule-bottom: #d9c577;
+}
+
+/* カテゴリ */
+.category {
+  font-size: 11px;
+  color: #999;
+  letter-spacing: 0.25em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* メッセージ本文：折り返し対策・余白広め */
+.message {
+  font-size: 16px;
+  color: #1a1a1a;
+  line-height: 2.1;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+  font-weight: 400;
+  /* 日本語で不自然な位置で改行されないように */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  padding: 0 4px;
+}
+
+/* fade-in */
+.fade-in {
+  animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 回数表示 */
+.count-text {
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 0.2em;
+  font-weight: 300;
+}
